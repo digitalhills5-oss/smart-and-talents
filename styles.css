@@ -529,6 +529,11 @@ dialog::backdrop { background: #11111dd9; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 42px; }
   .steps li { min-height: 224px; }
 }
+@media (max-width: 1200px) and (min-width: 761px) {
+  .booking-button { transform: translateX(28px); }
+  .booking-person { right: 12px; }
+}
+
 @media (max-width: 760px) {
   :root { --gutter: 16px; --radius: 22px; --header-height: 56px; }
   main :is(h1, h2, h3) { width: 100%; text-align: center; }
@@ -579,13 +584,14 @@ dialog::backdrop { background: #11111dd9; }
   .service-heading { flex-direction: column; align-items: center; }
   .service-heading h3 { font-size: clamp(18px,4.75vw,26px); }
   .service-heading p { font-size: 14px; }
-  .booking-banner { grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; min-height: 250px; margin-top: 24px; padding: 24px 18px; border-radius: 16px; }
-  .booking-copy { grid-column: 1 / -1; }
+  .booking-banner { display: block; min-height: 520px; margin-top: 24px; padding: 30px 20px; border-radius: 20px; text-align: center; }
+  .booking-copy { position: relative; z-index: 2; width: 100%; text-align: center; }
   .booking-kicker { font-size: 19px; }
-  .booking-copy h2 { margin-bottom: 12px; font-size: 27px; }
-  .booking-copy > p:last-child { font-size: 15px; }
-  .booking-button { grid-column: 1; min-width: 0; width: 100%; padding: 14px 10px; font-size: 13px; }
-  .booking-person { position: relative; top: auto; right: auto; grid-column: 2; grid-row: 2; width: 120px; height: 155px; max-width: none; margin: -24px -8px -24px 0; object-fit: contain; }
+  .booking-copy h2 { margin-bottom: 22px; font-size: 31px; }
+  .booking-copy > p:last-child { max-width: 390px; margin-inline: auto; font-size: 18px; }
+  .booking-button { position: absolute; bottom: 50px; left: 50%; z-index: 3; min-width: 0; width: min(80%, 350px); padding: 20px 10px; transform: translateX(-50%); font-size: 16px; }
+  .booking-button:hover { transform: translateX(-50%); }
+  .booking-person { position: absolute; top: auto; right: auto; bottom: 0; left: 50%; z-index: 2; width: 100%; height: auto; max-width: 430px; margin: 0; transform: translateX(-50%); object-fit: contain; object-position: bottom center; }
   .why-copy .why-request { margin: 22px 0; }
   .why-grid { gap: 14px; padding-block: 0; }
   .roles-head { flex-direction: column; align-items: center; gap: 14px; }
