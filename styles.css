@@ -116,8 +116,16 @@ em { color: var(--blue); font-style: normal; }
 .hero-blob { position: absolute; inset: 0; isolation: isolate; }
 .hero-video {
   width: 100%; height: 100%; display: block; border: 0; padding: 0;
+  background-color: #e8e8e8;
   background: url("assets/figma/hero-poster.png") center / 100% 100% no-repeat;
-  mask: url("assets/figma/hero-poster.png") center / 100% 100% no-repeat;
+  -webkit-mask-image: url("assets/figma/hero-poster.png");
+  -webkit-mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("assets/figma/hero-poster.png");
+  mask-position: center;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
 }
 .hero-video video { background: url("assets/figma/hero-poster.png") center / cover no-repeat; }
 .hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 49%; }
