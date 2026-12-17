@@ -190,6 +190,15 @@ document.querySelectorAll(".about-link").forEach((node) => observeReveal(node));
 const roles = document.querySelector(".roles ul");
 observeReveal(roles, [...roles.children]);
 
+const lifestyleGrid = document.querySelector("#lifestyle-expo .lifestyle-grid");
+if (lifestyleGrid) observeReveal(lifestyleGrid, [...lifestyleGrid.children]);
+const guidesOffer = document.querySelector(".guides-offer");
+if (guidesOffer) observeReveal(guidesOffer, [...guidesOffer.children]);
+const guideMockups = document.querySelector(".guides-offer-cards");
+if (guideMockups) observeReveal(guideMockups, [...guideMockups.children]);
+const bookingBanner = document.querySelector(".booking-banner");
+if (bookingBanner) observeReveal(bookingBanner);
+
 const consultationDialog = document.querySelector("#consultation-dialog");
 const consultationForm = consultationDialog.querySelector(".lead-form");
 const consultationTitle = consultationDialog.querySelector("#consultation-title");
