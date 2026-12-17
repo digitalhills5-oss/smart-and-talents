@@ -565,7 +565,8 @@ dialog::backdrop { background: #11111dd9; }
   .services-grid, .why-grid, .case-panel, #about, .closing { grid-template-columns: minmax(0, 1fr); }
   .guides-offer { display: flex; flex-direction: column; gap: 0; }
   .guides-offer-title { order: 1; width: 100%; max-width: none; padding: 0 0 18px; }
-  .guides-offer-title h2 { width: 100%; font-size: 44px; }
+  .guides-offer-title h2 { width: 100%; font-size: 30px; }
+  #cases-title { font-size: 30px !important; }
   .guides-offer-cards { order: 2; position: relative; top: auto; right: auto; width: 100%; min-height: 370px; }
   .guides-offer-form { order: 3; align-self: center; width: 100%; max-width: 350px; min-height: 0; margin-top: -95px; z-index: 4; padding: 95px 18px 24px; border-radius: 20px; }
   .diagnostics { grid-template-columns: minmax(0, 1fr); gap: 18px; border-inline: 0; }
