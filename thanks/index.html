@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Спасибо за заявку в Smart & Talented. Скачайте полезные материалы и узнайте больше об ассистентах.">
+  <title>Спасибо за заявку — Smart &amp; Talented</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .thanks-page { --width: 1330px; padding-block: clamp(38px, 6vw, 88px) clamp(58px, 8vw, 112px); }
+    .thanks-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr); align-items: center; column-gap: clamp(26px, 5vw, 76px); width: 100%; max-width: none; margin: 0 0 clamp(36px, 5vw, 68px); text-align: left; }
+    .thanks-copy { grid-column: 1; grid-row: 1; }
+    .thanks-kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 17px; color: var(--pink); font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .thanks-kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    .thanks-heading h1, .thanks-heading > p { grid-column: 1; }
+    .thanks-heading h1 { margin: 0 0 18px; font-size: clamp(38px, 6vw, 78px); font-weight: 700; line-height: 1.03; letter-spacing: -.06em; text-transform: uppercase; }
+    .thanks-heading h1 em { color: var(--pink); }
+    .thanks-heading p { max-width: none; width: 100%; font-size: clamp(17px, 2vw, 22px); line-height: 1.5; }
+    .thanks-heading .materials-note { margin-top: 9px; color: var(--muted); font-size: 15px; }
+    .founder-card { grid-column: 2; grid-row: 1; }
+    .thanks-layout { display: block; }
+    .guides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; align-content: center; }
+    .guide-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-height: 350px; padding: 15px; border: 1px solid #e6e5ed; border-radius: 18px; background: #f7f6fb; color: var(--ink); text-decoration: none; transition: background-color 200ms ease, border-color 200ms ease; }
+    .guide-card:hover { border-color: #d8d5ef; background: #efeff8; }
+    .guide-card--lesson { justify-content: initial; border-color: #e6e5ed; background: #f7f6fb; color: var(--ink); }
+    .guide-card--lesson .guide-copy small, .guide-card--lesson .guide-arrow { color: var(--muted); }
+    .guide-card--lesson:hover { border-color: #d8d5ef; background: #efeff8; }
+    .guide-media { position: relative; display: block; width: 100%; }
+    .guide-icon { display: block; width: 100%; height: 208px; border-radius: 10px; object-fit: cover; background: #fff; }
+    .youtube-badge { position: absolute; left: 50%; top: 50%; width: clamp(46px, 18%, 72px); height: auto; translate: -50% -50%; border-radius: 0; pointer-events: none; }
+    .guide-copy { display: block; width: 100%; flex: 1; }
+    .guide-copy strong { display: block; margin-bottom: 6px; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.25; }
+    .guide-copy small { color: var(--muted); font-size: 14px; }
+    .guide-arrow { color: var(--pink); font-size: 25px; transition: transform 280ms var(--ease-out); }
+    .guide-card:hover .guide-arrow { transform: translate(3px,-3px); }
+    .founder-card { display: grid; grid-template-columns: minmax(210px, 1fr) minmax(0, 1fr); align-items: center; gap: 22px; min-height: 0; padding: 0; color: var(--ink); }
+    .founder-photo { display: block; width: 100%; height: clamp(260px, 25vw, 350px); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; background: #ddd; }
+    .founder-copy { min-width: 0; }
+    .founder-copy h2 { margin: 0 0 9px; color: var(--blue); font-size: clamp(22px, 2.2vw, 34px); line-height: 1.1; text-transform: uppercase; letter-spacing: -.04em; }
+    .founder-copy .founder-name { margin-bottom: 11px; color: var(--pink); font-size: 15px; font-weight: 800; letter-spacing: .1em; }
+    .founder-copy p { max-width: 31ch; font-size: 15px; line-height: 1.5; }
+    .founder-copy .youtube-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; color: #fff; font-size: 14px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .youtube-icon { display: grid; place-items: center; width: 38px; height: 28px; border-radius: 8px; background: var(--pink); font-size: 15px; }
+    .return-link { display: flex; justify-content: center; margin-top: 35px; }
+    .return-link .button { min-width: 230px; }
+    .cookie-note { position: fixed; z-index: 30; right: 22px; bottom: 20px; display: flex; align-items: center; gap: 18px; width: min(660px, calc(100% - 32px)); padding: 17px 19px; border: 1px solid #e9e7f0; border-radius: 17px; background: #fff; box-shadow: 0 12px 40px #10101224; font-size: 13px; }
+    .cookie-note p { flex: 1; }
+    .cookie-note a { color: var(--blue); }
+    .cookie-note .button { min-height: 38px; padding: 8px 17px; font-size: 13px; }
+    .chat-link { position: fixed; z-index: 12; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 9px; padding: 13px 17px; border-radius: 99px; color: #fff; background: var(--blue); box-shadow: 0 8px 24px #10101225; font-size: 13px; font-weight: 700; text-decoration: none; transition: transform 240ms var(--ease-out); }
+    .chat-link:hover { transform: translateY(-3px); }
+    .chat-link span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #22b765; font-size: 14px; }
+    @media (max-width: 760px) {
+      .thanks-page { padding-top: 34px; }
+      .thanks-heading { display: block; margin-bottom: 30px; text-align: left; }
+      .thanks-heading h1 { max-width: 12ch; font-size: clamp(39px, 11vw, 58px); }
+      .thanks-heading p { margin-left: 0; }
+      .guides { grid-template-columns: 1fr; }
+      .guide-card { flex-direction: row; align-items: center; min-height: 112px; gap: 13px; padding: 17px; border-radius: 18px; }
+      .guide-media { flex: 0 0 152px; width: 152px; }
+      .guide-icon { width: 152px; height: 152px; border-radius: 12px; }
+      .founder-card { grid-template-columns: minmax(130px, .8fr) minmax(0, 1.2fr); gap: 15px; }
+      .founder-photo { height: 245px; }
+      .founder-copy h2 { font-size: 23px; }
+      .founder-copy p { font-size: 13px; }
+      .founder-copy .founder-name { font-size: 12px; }
+      .founder-copy .youtube-link { gap: 7px; margin-top: 12px; font-size: 12px; }
+      .youtube-icon { flex: none; width: 31px; height: 24px; }
+      .cookie-note { right: 12px; bottom: 12px; align-items: start; gap: 10px; padding: 13px; font-size: 12px; }
+      .cookie-note .button { flex: none; padding-inline: 12px; }
+      .chat-link { right: 13px; bottom: 86px; }
+    }
+    @media (max-width: 390px) { .founder-card { grid-template-columns: 96px minmax(0,1fr); } .founder-copy h2 { font-size: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../landing.html" aria-label="Smart &amp; Talented, главная"><img src="../assets/figma/header-logo.png" alt="Smart &amp; Talented" width="236" height="58"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация">
+        <a href="../landing.html#about">О компании</a><a href="../landing.html#why">Почему мы?</a><a href="../landing.html#cases">Кейсы</a><a href="../landing.html#services">Услуги</a><a href="https://corporate.smart-and-talented.ru/#rec2484613751">Отзывы</a>
+        <a class="menu-cta" href="../landing.html#contact">Бесплатная консультация</a>
+      </nav>
+      <a class="header-phone" href="tel:+74952302530"><span aria-hidden="true">✆</span> +7 (495) 230-25-30</a>
+      <a class="button header-cta" href="../landing.html#contact">Бесплатная консультация <img src="../assets/figma/consultation-arrow.svg" alt=""></a>
+    </div>
+  </header>
+  <main>
+    <section class="wrap thanks-page" aria-labelledby="thanks-title">
+      <div class="thanks-heading">
+        <div class="thanks-copy">
+          <span class="thanks-kicker">Smart &amp; Talented</span>
+          <h1 id="thanks-title">Благодарим<br>за <em>заявку :)</em></h1>
+          <p>Ваша заявка уже обрабатывается нашими специалистами, и мы свяжемся с вами в ближайшее время для уточнения всех деталей.</p>
+          <p class="materials-note">Материалы для скачивания ниже по прямой ссылке на Google Диске!</p>
+        </div>
+        <article class="founder-card">
+          <img class="founder-photo" src="https://agency.smart-and-talented.ru/img/41016461.jpg" alt="Марина Егорова, основатель Smart &amp; Talented" width="1326" height="1749">
+          <div class="founder-copy"><p class="founder-name">МАРИНА ЕГОРОВА</p><p>Основатель и генеральный директор HR-агентства и академии ассистентов Smart &amp; Talented.</p></div>
+        </article>
+      </div>
+
+      <div class="thanks-layout">
+        <div class="guides" aria-label="Материалы для скачивания">
+          <a class="guide-card" href="https://drive.google.com/file/d/1h__j-93GMFjYRlmmWPJCiK7O2rojr7dV/view" target="_blank" rel="noopener">
+            <img class="guide-icon" src="../assets/thanks-guide-assistant.jpg" alt="Чем вам поможет ассистент — обложка гайда"><span class="guide-copy"><strong>Скачать гайд «Чем вам поможет ассистент»</strong><small>С Google Drive</small></span>
+          </a>
+          <a class="guide-card" href="https://drive.google.com/file/d/1x4PX9DcAcLAkZ_RGvC_iOD4fcEH3_4gx/view" target="_blank" rel="noopener">
+            <img class="guide-icon" src="../assets/thanks-guide-300.jpg" alt="300 задач для вашего ассистента"><span class="guide-copy"><strong>Скачать гайд «300 задач для вашего ассистента»</strong><small>С Google Drive</small></span>
+          </a>
+          <a class="guide-card guide-card--lesson" href="https://youtu.be/WhKPicfRNdo?feature=shared" target="_blank" rel="noopener">
+            <span class="guide-media"><img class="guide-icon" src="../assets/thanks-guide-youtube.jpg" alt="Урок «Ассистент — движущая сила вашего бизнеса»"><img class="youtube-badge" src="../assets/youtube-icon.png" alt=""></span>
+            <span class="guide-copy"><strong>Смотреть на YouTube урок об ассистентах</strong><small>Урок «Ассистент — движущая сила вашего бизнеса»</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="return-link"><a class="button button--pink" href="../landing.html">Вернуться на сайт <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <a class="wordmark" href="../landing.html" aria-label="Smart &amp; Talented, главная"><img src="../assets/figma/footer-logo.png" alt="Smart &amp; Talented" width="197" height="48" loading="lazy"></a>
+    <div class="footer-links"><a href="https://agency.smart-and-talented.ru/soglasie/">Соглашение на обработку персональных данных</a><a href="https://agency.smart-and-talented.ru/privacy_policy/">Политика конфиденциальности</a></div>
+    <address>ИНН: 701708557600<br>ОГРНИП: 316774600301056<br>ИП Егорова Марина Владимировна<br>Адрес: шоссе Загородное, д. 13, кв./оф. 5, г. Москва</address>
+  </footer>
+  <a class="chat-link" href="https://agency.smart-and-talented.ru/" target="_blank" rel="noopener"><span aria-hidden="true">●</span>Напишите нам, мы онлайн!</a>
+  <aside class="cookie-note" id="cookie-note" aria-label="Использование cookie"><p>Мы используем файлы cookie, чтобы улучшить работу сайта. Продолжая использовать сайт, вы соглашаетесь с их использованием. <a href="https://agency.smart-and-talented.ru/legal/cookie-policy/">Подробнее</a></p><button class="button button--blue" type="button" id="cookie-accept">Принять</button></aside>
+  <script>
+    const menu = document.querySelector(".site-nav");
+    const menuToggle = document.querySelector(".menu-toggle");
+    menuToggle.addEventListener("click", () => {
+      const open = menuToggle.getAttribute("aria-expanded") !== "true";
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menu.classList.toggle("is-open", open);
+    });
+    menu.addEventListener("click", (event) => { if (event.target.closest("a")) { menuToggle.setAttribute("aria-expanded", "false"); menu.classList.remove("is-open"); } });
+    const cookieNote = document.querySelector("#cookie-note");
+    try { if (localStorage.getItem("smart-talent-cookie-ok")) cookieNote.hidden = true; } catch (_) {}
+    document.querySelector("#cookie-accept").addEventListener("click", () => {
+      try { localStorage.setItem("smart-talent-cookie-ok", "1"); } catch (_) {}
+      cookieNote.hidden = true;
+    });
+  </script>
+</body>
+</html>
