@@ -160,7 +160,7 @@ em { color: var(--blue); font-style: normal; }
 .booking-copy > p:last-child { max-width: 700px; margin: 0; font-size: clamp(16px, 1.3vw, 21px); line-height: 1.35; }
 .booking-button { position: relative; z-index: 2; min-width: 295px; padding: 19px 28px; border: 0; color: var(--pink); background: #fff; }
 .booking-button:hover { color: var(--blue); background: #fff; }
-.booking-person { position: absolute; right: clamp(18px, 3vw, 48px); bottom: 0; z-index: 1; width: auto; height: calc(100% - 10px); max-width: 320px; object-fit: contain; object-position: top center; }
+.booking-person { position: absolute; top: auto; right: clamp(18px, 3vw, 48px); bottom: 0; z-index: 1; width: auto; height: calc(100% - 10px); max-width: 320px; object-fit: contain; object-position: top center; }
 .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
 .service { display: flex; flex-direction: column; min-height: 455px; padding: 36px clamp(24px, 2.35vw, 45px); background: var(--soft); border-radius: 18px; }
 .service--express { background: var(--blue); color: #fff; }
